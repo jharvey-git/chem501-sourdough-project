@@ -1,6 +1,9 @@
 # WiFi credentials — never commit
 arduino_secrets.h
 
+# Broker credentials — never commit
+server_secrets.py
+
 # OS and editor clutter
 .DS_Store
 Thumbs.db
