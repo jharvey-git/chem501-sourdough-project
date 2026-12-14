@@ -1,0 +1,13 @@
+run_id,run_category,sample_type,flour_g,water_g,starter_g,fed_at,sketch,location,notes
+20261201_2202,trial,active_starter,10,10,6,2026-12-01 21:46,sourdough_04_bsec_reduced,unpowered fridge top compartment,N/A
+20261202_2245,trial,active_starter,10,10,6,2026-12-02 22:45,sourdough_05_bsec_reboot,unpowered fridge top compartment,N/A
+20261203_2011,trial,active_starter,10,10,6,2026-12-03 20:04,sourdough_06_pressure_no_bsec,unpowered fridge top compartment,N/A
+20261204_2304,trial,active_starter,10,10,6,2026-12-04 22:04,sourdough_07_freeze_reboot,unpowered fridge top compartment,N/A
+20261205_2257,trial,active_starter,10,10,6,2026-12-05 21:22,sourdough_08_nicla_reboot,unpowered fridge top compartment,N/A
+20261206_0026,trial,active_starter,10,10,6,2026-12-05 21:22,sourdough_08_nicla_reboot,unpowered fridge top compartment,N/A
+20261206_2232,trial,active_starter,10,10,6,2026-12-06 21:50,sourdough_09_simple_no_bsec,unpowered fridge top compartment,N/A
+20261207_2233,formal,control,13,13,0,2026-12-07 22:34,sourdough_10_simple_freeze_reboot,unpowered fridge top compartment,formal flour + water control run (no starter)
+20261208_1019,formal,active_starter,10,10,6,2026-12-08 10:16,sourdough_10_simple_freeze_reboot,unpowered fridge top compartment,formal run with same sketch as control 20261207_2233 but with active starter
+20261208_2212,formal,active_starter,10,10,6,2026-12-08 21:16,sourdough_10_simple_freeze_reboot,unpowered fridge top compartment,formal run starter fed at 21:16
+20261209_1050,formal,control,13,13,0,2026-12-09 10:51,sourdough_10_simple_freeze_reboot,unpowered fridge top compartment,formal control run 2 - reproducibility check
+20261209_1647,formal,active_starter,10,10,6,2026-12-09 16:57,sourdough_10_simple_freeze_reboot,unpowered fridge top compartment,3rd formal active starter run
