@@ -47,8 +47,8 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 - Arduino IDE
 - Jupyter kernel (e.g. Visual Studio Code for running .ipynb notebooks)
 
-**Installation:** 
-Open a terminal and run the following commands: 
+**Installation** 
+Open a terminal and run the following commands. 
 *This will download the repo, open it, and pip install the python requirements.*
 
 ```bash
