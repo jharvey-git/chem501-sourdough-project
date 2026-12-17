@@ -69,10 +69,6 @@ pip install -r requirements.txt
 
 5. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
-If your encounter issues, troublehsoot as follows:
-- 
-- 
-- 
 
 #### **Python Steps:**
 
@@ -85,6 +81,29 @@ If your encounter issues, troublehsoot as follows:
 4. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
 
 5. Optional: Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time, R/R0 vs humidity and trial R/R0 vs time.
+
+### ** Troubleshooting: **
+
+If your encounter these specific issues, try these associated troubleshooting:
+
+- Arduino MKR WiFi 1010 is not appearing in the IDE COM port list: 
+  - Try unplugging and reconnecting the USB. 
+  - Try a new USB cable.
+
+- `sourdough_10_simple_freeze_reboot.ino` is not compiling in the Arduino IDE. 
+  - Ensure no accidental edits have been made to the cloned file which may cause a syntax error.
+
+- `WiFi failed` error message in the Serial Monitor:
+  - Check that your WiFi SSID and password in your `arduino_secrets.h` file are correct.  
+
+- `MQTT failed` error message in the Serial Monitor:
+  -Check that your broker address in `arduino_secrets.h` is correct and the port is 1883. 
+
+- Sensors are printing `0` to the Serial Monitor:
+  - The final arduino sketch is set up to reboot each sensor the MKR if it gives a zero so wait 2-3 minutes to see if this resolves itself. If not, check the ESLOV cable is in place correctly. If so, double click the restart button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run. 
+
+- `Gas frozen for 3 min - restarting`: 
+  - The gas value was frozen for 3 minutes, which correctly triggered the MKR to restart. It is normal for this to happen occasionally throughout a 3 hr. `sourdough_logger_07_final.ipynb` keeps track of these events as `freeze_restart` and the gas value after the will be dropped from the `readings_clean` SQLite view. If this happens repeatedly, check the ESLOV and USB cables are in place correctly. If so, double click the restart button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run.  
 
 ## FAQs
 
