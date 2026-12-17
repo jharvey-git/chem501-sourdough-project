@@ -17,16 +17,16 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 - `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
 
 - `Data/`: 
-  - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
-  - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
-  - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
-  - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
+   - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
+   - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
+   - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
+   - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
 
 - `requirements.txt`: List of Python packages to pip install. 
 
 ## **Set-up** 
 
-![alt text](Sourdough_Sensing_Set-up.png)
+![Set-up inside an unpowered fridge compartment](Sourdough_Sensing_Set-up.png)
 
 **Physical**
 - Nicla Sense ME
@@ -60,12 +60,12 @@ pip install -r requirements.txt
 ## **Arduino Steps**
 
 1. Install the following libraries in the Arduino IDE:
-  - **ArduinoMqttClient**
-  - **Arduino_BHY2**
-  - **Arduino_BHY2Host**
-  - **WiFiNINA**
+   - **ArduinoMqttClient**
+   - **Arduino_BHY2**
+   - **Arduino_BHY2Host**
+   - **WiFiNINA**
 
-2. In the same folder as `sourdough_10_simple_freeze_reboot/`, create `arduino_secrets.h`:
+2. In the same folder as `sourdough_10_simple_freeze_reboot.ino`, create `arduino_secrets.h`:
    ```c
    #define SECRET_SSID   "your-wifi-name"
    #define SECRET_PASS   "your-wifi-password"
@@ -74,23 +74,23 @@ pip install -r requirements.txt
 
 3. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
 
-4. Open the Serial Monitor in the Arduino IDE, it should print the following:
-  - 'WiFi connected' and 'MQTT connected'
-  - Followed lines repeated as follows (example values shown)
-   ```
-   Gas: 12345 | Temp: 22.22 | Hum: 50.00
-   ```
+4. Open the Serial Monitor in the Arduino IDE (baud rate 115200), it should print the following:
+   - 'WiFi connected' and 'MQTT connected'
+   - Followed by lines repeated as follows (example values shown):
+    ```
+    Gas: 12345 | Temp: 22.22 | Hum: 50.00
+    ```
 
 5. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
 
-### **Python Steps**
+## **Python Steps**
 
-1. Create `server_secrets.py` containing `broker = "your-broker-address"`.
+1. Create `server_secrets.py` containing `broker = "your-broker-address"` in the same directory as your python logger script, i.e. in `Python_Data_Logger_Scripts/`.
 
-2. With the sensor in the empty sealed container, open `sourdough_logger_07_final.ipynb` and run the cell. Enter the metadata as prompted details, record a 20–30 min baseline, then add the sample, close the container and press enter, log for atleast 3 hours, and press interrupt to stop. 
+2. With the sensor in the empty sealed container, open `sourdough_logger_07_final.ipynb` and run the cell. Enter the metadata as prompted, record a 20–30 min baseline, then add the sample, close the container and press enter, log for atleast 3 hours, and press **Interrupt** to stop the run. 
 
-3. The logger will save CSVs `sourdough_<run_id>.csv` and  `sourdough_runs_metadata.csv` with the run data and metadata into the same directory.
+3. The logger will save CSVs `sourdough_<run_id>.csv` (readings) and `sourdough_runs_metadata.csv` with the run data and metadata into the same directory.
 
 4. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
 
@@ -101,25 +101,25 @@ pip install -r requirements.txt
 If your encounter these specific issues, try these associated troubleshooting:
 
 - Arduino MKR WiFi 1010 is not appearing in the IDE COM port list: 
-  - Try unplugging and reconnecting the USB. 
-  - Try a new USB cable.
+   - Try unplugging and reconnecting the USB. 
+   - Try a new USB cable.
 
 - `sourdough_10_simple_freeze_reboot.ino` is not compiling in the Arduino IDE. 
-  - Ensure no accidental edits have been made to the cloned file which may cause a syntax error.
+   - Ensure no accidental edits have been made to the cloned file which may cause a syntax error.
 
 - `WiFi failed` error message in the Serial Monitor:
-  - Check that your WiFi SSID and password in your `arduino_secrets.h` file are correct.  
+   - Check that your WiFi SSID and password in your `arduino_secrets.h` file are correct.  
 
 - `MQTT failed` error message in the Serial Monitor:
-  -Check that your broker address in `arduino_secrets.h` is correct and the port is 1883. 
+   - Check that your broker address in `arduino_secrets.h` is correct and the port is 1883. 
 
 - Sensors are printing `0` to the Serial Monitor:
-  - The final arduino sketch is set up to reboot each sensor the MKR if it gives a zero so wait 2-3 minutes to see if this resolves itself. If not, check the ESLOV cable is in place correctly. If so, double click the restart button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run. 
+   - The final arduino sketch is set up to restart any sensor that reads zero so wait 2-3 minutes to see if this resolves itself. If not, check the ESLOV cable is in place correctly. If so, click the reset button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run. 
 
 - `Gas frozen for 3 min - restarting`: 
-  - The gas value was frozen for 3 minutes, which correctly triggered the MKR to restart. It is normal for this to happen occasionally throughout a 3 hr. `sourdough_logger_07_final.ipynb` keeps track of these events as `freeze_restart` and the gas value after the will be dropped from the `readings_clean` SQLite view. If this happens repeatedly, check the ESLOV and USB cables are in place correctly. If so, double click the restart button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run.  
+   - The gas value was frozen for 3 minutes, which correctly triggered the MKR to restart. It is normal for this to happen occasionally throughout a 3 hr run. `sourdough_logger_07_final.ipynb` keeps track of these events as `freeze_restart` and the gas value reading from the same minute will be dropped from the `readings_clean` SQLite view. If this happens repeatedly, check the ESLOV and USB cables are in place correctly. If so, click the reset button on the Nicla Sense ME (while powered on), re-upload the sketch and restart the run.  
 
-## FAQs
+## **FAQs**
 
 **Why normalise the gas resistance readings?** 
 Background gas resistance varies between days and environments so readings are divided by a baseline (R/R0) acquired right before the fermentation run for more sensible comparison between runs.
@@ -130,12 +130,12 @@ The BME688 gas sesnor resistance drops when reducing gases (such as VOCs produce
 **Is it just humidity?** 
 Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
 
-## Conclusions
+## **Conclusions**
 It is clear from the normalised gas resistance plot that the gas resistance of the Nicla’s BME688 gas sensor drops faster in the presence of an active starter. (31-42% drop in 15 min for starter vs with 2-8 % drop for the control)
 
 The humidity plot shows that even though gas resistance drops as the humidity increases in the container, the resistance is always lower in the presence of an active starter, thus indicating the starter is releasing reducing gases (VOCs) relative to the control. 
 
-## Limitations
-- Only five formal runs were included in the final comparison, further runs required for statistical testing.
+## **Limitations**
+- Only a limited total runs were included in the formal comparison, further runs required for statistical testing.
 - The BME688 raw gas resistance value responds to all reducing gases and does not identify gases.
 - Temperature data collected but its impact was not analysed in the scope of this project.
