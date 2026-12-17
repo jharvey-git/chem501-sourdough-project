@@ -1,0 +1,6 @@
+paho-mqtt>=2.0
+pyserial
+pandas
+matplotlib
+seaborn
+jupyter
