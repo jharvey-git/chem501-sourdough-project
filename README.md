@@ -4,14 +4,14 @@
 
 CHEM501 Project - University of Liverpool - Jack Harvey & Harri Evans
 
-### **Background**
+## **Background**
 
 Fermenting microbes in a sourdough starter release VOCs such as ethanol and acetic acid. This project aims to determine if a Nicla Sense ME can sense these gases in an enclosed space when compared to just flour and water which hasn’t been inoculated with sourdough starter.
 
-### **Data Flow** 
+## **Data Flow** 
 Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Analysis (Plots))
 
-### **Contents**
+## **Contents**
 - `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included kept to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
 
 - `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
@@ -24,7 +24,7 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 
 - `requirements.txt`: List of Python packages to pip install. 
 
-### **Set-up** 
+## **Set-up** 
 
 ![alt text](Sourdough_Sensing_Set-up.png)
 
@@ -57,7 +57,7 @@ cd chem501-sourdough-project
 pip install -r requirements.txt
 ```
 
-#### **Arduino Steps:**
+## **Arduino Steps**
 
 1. Install the following libraries in the Arduino IDE:
   - **ArduinoMqttClient**
@@ -84,7 +84,7 @@ pip install -r requirements.txt
 5. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
 
-#### **Python Steps:**
+### **Python Steps**
 
 1. Create `server_secrets.py` containing `broker = "your-broker-address"`.
 
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 
 5. Optional: Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time, R/R0 vs humidity and trial R/R0 vs time.
 
-### ** Troubleshooting: **
+## **Troubleshooting**
 
 If your encounter these specific issues, try these associated troubleshooting:
 
@@ -130,12 +130,12 @@ The BME688 gas sesnor resistance drops when reducing gases (such as VOCs produce
 **Is it just humidity?** 
 Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
 
-### Conclusions
+## Conclusions
 It is clear from the normalised gas resistance plot that the gas resistance of the Nicla’s BME688 gas sensor drops faster in the presence of an active starter. (31-42% drop in 15 min for starter vs with 2-8 % drop for the control)
 
 The humidity plot shows that even though gas resistance drops as the humidity increases in the container, the resistance is always lower in the presence of an active starter, thus indicating the starter is releasing reducing gases (VOCs) relative to the control. 
 
-### Limitations
+## Limitations
 - Only five formal runs were included in the final comparison, further runs required for statistical testing.
 - The BME688 raw gas resistance value responds to all reducing gases and does not identify gases.
 - Temperature data collected but its impact was not analysed in the scope of this project.
