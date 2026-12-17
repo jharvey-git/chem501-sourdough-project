@@ -139,3 +139,9 @@ The humidity plot shows that even though gas resistance drops as the humidity in
 - Only a limited total runs were included in the formal comparison, further runs required for statistical testing.
 - The BME688 raw gas resistance value responds to all reducing gases and does not identify gases.
 - Temperature data collected but its impact was not analysed in the scope of this project.
+
+## **References**
+- Sourdough VOC production: https://doi.org/10.3390/foods9121837
+- BME688 Gas Sensor: https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme688/
+- Nicla Sense ME Cheat Sheet: https://docs.arduino.cc/tutorials/nicla-sense-me/cheat-sheet/ 
+- BME688 Gas Resistance Normalisation: https://doi.org/10.3390/s25237102 
