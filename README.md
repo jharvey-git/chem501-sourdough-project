@@ -145,3 +145,11 @@ The humidity plot shows that even though gas resistance drops as the humidity in
 - BME688 Gas Sensor: https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme688/
 - Nicla Sense ME Cheat Sheet: https://docs.arduino.cc/tutorials/nicla-sense-me/cheat-sheet/ 
 - BME688 Gas Resistance Normalisation: https://doi.org/10.3390/s25237102 
+
+## **Author Contribution** 
+Jack Harvey
+- Arduino MKR Scripts Versions 1-10
+- Python Logger Versions 1-7
+- Python CSV to SQL script 
+- Python plotting script (Formal - R/R0 vs Time (Scatter), R/R0 vs Humidity (Box/Whisker Plot)) (Trial - R/R0 vs Time (Line))
+- 
