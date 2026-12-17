@@ -17,10 +17,10 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 - `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
 
 - `Data/`: 
-- - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
-- - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
-- - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
-- - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
+  - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
+  - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
+  - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
+  - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
 
 - `requirements.txt`: List of Python packages to pip install. 
 
@@ -46,10 +46,10 @@ pip install -r requirements.txt
 #### **Arduino Steps:**
 
 1. Install the following libraries in the Arduino IDE:
-- - **ArduinoMqttClient**
-- - **Arduino_BHY2**
-- - **Arduino_BHY2Host**
-- - **WiFiNINA**
+  - **ArduinoMqttClient**
+  - **Arduino_BHY2**
+  - **Arduino_BHY2Host**
+  - **WiFiNINA**
 
 2. In the same folder as `sourdough_10_simple_freeze_reboot/`, create `arduino_secrets.h`:
    ```c
@@ -61,8 +61,8 @@ pip install -r requirements.txt
 3. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
 
 4. Open the Serial Monitor in the Arduino IDE, it should print the following:
-- - 'WiFi connected' and 'MQTT connected'
-- - Followed lines repeated as follows (example values shown)
+  - 'WiFi connected' and 'MQTT connected'
+  - Followed lines repeated as follows (example values shown)
    ```
    Gas: 12345 | Temp: 22.22 | Hum: 50.00
    ```
