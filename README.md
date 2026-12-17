@@ -4,14 +4,14 @@
 
 CHEM501 Project - University of Liverpool - Jack Harvey & Harri Evans
 
-### Background
+### **Background**
 
 Fermenting microbes in a sourdough starter release VOCs such as ethanol and acetic acid. This project aims to determine if a Nicla Sense ME can sense these gases in an enclosed space when compared to just flour and water which hasn’t been inoculated with sourdough starter.
 
 ### **Data Flow** 
 Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Analysis (Plots))
 
-### Contents
+### **Contents**
 - `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included kept to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
 
 - `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
@@ -24,18 +24,32 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 
 - `requirements.txt`: List of Python packages to pip install. 
 
-### Set-up 
+### **Set-up** 
+
+![alt text](Sourdough_Sensing_Set-up.png)
 
 **Physical**
 - Nicla Sense ME
 - Arduino MKR WiFi 1010
 - ESLOV cable for connecting Nicla and MKR
+- Micro USB cable for uploading sketches and powering the MKR
+- Power source: Li-On Battery Pack or USB Wall Plug
+- Gently sealable container (e.g. unpowered fridge top compartment ~ H18 x W36 x D18 cm)
+- Small secondary (unsealed) container (e.g. 160mL glass dish - H6 x W8.5 x D8.5 cm)
+- Flour (This project used "Tesco Strong White Flour")
+- Water (Any chlorine-free bottled water)
+- Active sourdough starter (ours is named Paul)
+- Weighing scales for measuring flour, water and starter weights. 
 
 **Digital**
 - MQTT broker
 - Python 3.9 or newer 
 - Arduino IDE
 - Jupyter kernel (e.g. Visual Studio Code for running .ipynb notebooks)
+
+**Installation:** 
+Open a terminal and run the following commands: 
+*This will download the repo, open it, and pip install the python requirements.*
 
 ```bash
 git clone https://github.com/jharvey-git/chem501-sourdough-project.git
