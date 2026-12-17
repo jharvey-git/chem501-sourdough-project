@@ -8,15 +8,21 @@ CHEM501 Project - University of Liverpool - Jack Harvey & Harri Evans
 
 Fermenting microbes in a sourdough starter release VOCs such as ethanol and acetic acid. This project aims to determine if a Nicla Sense ME can sense these gases in an enclosed space when compared to just flour and water which hasn’t been inoculated with sourdough starter.
 
-**Data flow:** 
+### **Data Flow** 
 Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Analysis (Plots))
 
 ### Contents
--
--
--
--
--
+- `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included kept to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
+
+- `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
+
+- `Data/`: 
+- - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
+- - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
+- - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
+- - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
+
+- `requirements.txt`: List of Python packages to pip install. 
 
 ### Set-up 
 
