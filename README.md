@@ -88,11 +88,14 @@ If your encounter issues, troublehsoot as follows:
 
 ## FAQs
 
-**Why normalise the gas resistance readings?** Background gas resistance varies between days and environments so readings are divided by a baseline (R/R0) acquired right before the fermentation run for more sensible comparison between runs.
+**Why normalise the gas resistance readings?** 
+Background gas resistance varies between days and environments so readings are divided by a baseline (R/R0) acquired right before the fermentation run for more sensible comparison between runs.
 
-**Why does the normalised resistance drop?** The BME688 gas sesnor resistance drops when reducing gases (such as VOCs produced by a fermenting sourdough starter) are present.
+**Why does the normalised resistance drop?** 
+The BME688 gas sesnor resistance drops when reducing gases (such as VOCs produced by a fermenting sourdough starter) are present.
 
-**Is it just humidity?** Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
+**Is it just humidity?** 
+Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
 
 ### Conclusions
 It is clear from the normalised gas resistance plot that the gas resistance of the Nicla’s BME688 gas sensor drops faster in the presence of an active starter. (31-42% drop in 15 min for starter vs with 2-8 % drop for the control)
