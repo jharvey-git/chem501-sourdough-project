@@ -8,7 +8,7 @@ CHEM501 Project - University of Liverpool - Jack Harvey & Harri Evans
 Fermenting microbes in a sourdough starter release VOCs such as ethanol and acetic acid. This project aims to determine if a Nicla Sense ME can sense these gases in an enclosed space when compared to just flour and water which hasn’t been inoculated with sourdough starter.
 
 ## **Data Flow** 
-Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Analysis (Plots))
+Nicla Sense ME ⇒ MKR WiFi 1010 ⇒ MQTT ⇒ Python (CSV Logger) ⇒ SQLite (⇒ Analysis (Plots))
 
 ## **Quick Start Guide**
 Everything needed to run this project for yourself is in the `Use_Me/` folder:
