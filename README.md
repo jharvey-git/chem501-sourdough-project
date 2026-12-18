@@ -48,7 +48,9 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 - Jupyter kernel (e.g. Visual Studio Code for running .ipynb notebooks)
 
 **Installation** 
+
 Open a terminal and run the following commands. 
+
 *This will download the repo, open it, and pip install the python requirements.*
 
 ```bash
@@ -59,29 +61,33 @@ pip install -r requirements.txt
 
 ## **Arduino Steps**
 
-1. Install the following libraries in the Arduino IDE:
-   - **ArduinoMqttClient**
-   - **Arduino_BHY2**
-   - **Arduino_BHY2Host**
-   - **WiFiNINA**
+1. Ensure the following boards have been installed via your Arduino IDE:
+   - Arduino Mbed OS Nicla Boards
+   - Arduino SAMD Boards
 
-2. In the same folder as `sourdough_10_simple_freeze_reboot.ino`, create `arduino_secrets.h`:
+2. Install the following libraries in the Arduino IDE:
+   - ArduinoMqttClient
+   - Arduino_BHY2
+   - Arduino_BHY2Host
+   - WiFiNINA
+
+3. In the same folder as `sourdough_10_simple_freeze_reboot.ino`, create `arduino_secrets.h`:
    ```c
    #define SECRET_SSID   "your-wifi-name"
    #define SECRET_PASS   "your-wifi-password"
    #define SECRET_SERVER "your-broker-address"
    ```
 
-3. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
+4. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
 
-4. Open the Serial Monitor in the Arduino IDE (baud rate 115200), it should print the following:
+5. Open the Serial Monitor in the Arduino IDE (baud rate 115200), it should print the following:
    - 'WiFi connected' and 'MQTT connected'
    - Followed by lines repeated as follows (example values shown):
     ```
     Gas: 12345 | Temp: 22.22 | Hum: 50.00
     ```
 
-5. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
+6. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
 
 ## **Python Steps**
@@ -149,7 +155,9 @@ The humidity plot shows that even though gas resistance drops as the humidity in
 ## **Author Contribution** 
 Jack Harvey
 - Arduino MKR Scripts Versions 1-10
-- Python Logger Versions 1-7
+- Python Logger Versions 1-7 
 - Python CSV to SQL script 
-- Python plotting script (Formal - R/R0 vs Time (Scatter), R/R0 vs Humidity (Box/Whisker Plot)) (Trial - R/R0 vs Time (Line))
-- 
+- Individual poster python plotting script (Formal - R/R0 vs Time (Scatter), R/R0 vs Humidity (Box/Whisker Plot)) (Trial - R/R0 vs Time (Line))
+- README.md and requirements.txt
+- Final trial and formal CSV data files in the unpowered fridge top compartment from 1st-9th December 2026 
+- Example pilot trial CSV data files from 16th-25th November 2026
