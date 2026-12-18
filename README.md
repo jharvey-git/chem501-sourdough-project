@@ -5,22 +5,32 @@
 CHEM501 Project - University of Liverpool - Jack Harvey & Harri Evans
 
 ## **Background**
-
 Fermenting microbes in a sourdough starter release VOCs such as ethanol and acetic acid. This project aims to determine if a Nicla Sense ME can sense these gases in an enclosed space when compared to just flour and water which hasn’t been inoculated with sourdough starter.
 
 ## **Data Flow** 
 Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Analysis (Plots))
 
+## **Quick Start Guide**
+Everything needed to run this project for yourself is in the `Use_Me/` folder:
+- `sourdough_10_simple_freeze_reboot/`: The final Arduino sketch for the Arduino MKR WiFi 1010.
+- `sourdough_logger_07_final.ipynb`: The final python MQTT logger script which saves each run CSV and metadata back into the `Use_Me/` folder.
+- `sourdough_csv_to_sqlite.ipynb`: This script builds the SQLite database `sourdough.db` from the CSVs in the folder for you.
+- `sourdough_data_plotter.ipynb`: This notebook plots R/R0 vs time and R/R0 vs humidity for your comparison. 
+
+Note: These are copies of the final versions, the other folders show development of the code and store our project data.
+
 ## **Contents**
-- `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included kept to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
+- `Use_Me/`: Outlined above.
+
+- `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
 
 - `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
 
 - `Data/`: 
    - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
-   - It contains the SQLite database `sourdough.db` and the script used to to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
-   - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots.
-   - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was etsablished. 
+   - It contains the SQLite database `sourdough.db` and the script used to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
+   - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots of runs carried out in the unpowered fridge.
+   - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was established. 
 
 - `requirements.txt`: List of Python packages to pip install. 
 
@@ -33,7 +43,7 @@ Nicla Sense ME -> MKR WiFi 1010 -> MQTT -> Python (CSV Logger) -> SQLite (-> Ana
 - Arduino MKR WiFi 1010
 - ESLOV cable for connecting Nicla and MKR
 - Micro USB cable for uploading sketches and powering the MKR
-- Power source: Li-On Battery Pack or USB Wall Plug
+- Power source: Li-Ion Battery Pack or USB Wall Plug
 - Gently sealable container (e.g. unpowered fridge top compartment ~ H18 x W36 x D18 cm)
 - Small secondary (unsealed) container (e.g. 160mL glass dish - H6 x W8.5 x D8.5 cm)
 - Flour (This project used "Tesco Strong White Flour")
@@ -59,7 +69,7 @@ cd chem501-sourdough-project
 pip install -r requirements.txt
 ```
 
-## **Arduino Steps**
+## **Step by Step Walkthrough**
 
 1. Ensure the following boards have been installed via your Arduino IDE:
    - Arduino Mbed OS Nicla Boards
@@ -71,7 +81,7 @@ pip install -r requirements.txt
    - Arduino_BHY2Host
    - WiFiNINA
 
-3. In the same folder as `sourdough_10_simple_freeze_reboot.ino`, create `arduino_secrets.h`:
+3. In `Use_Me/sourdough_10_simple_freeze_reboot/`, create `arduino_secrets.h`:
    ```c
    #define SECRET_SSID   "your-wifi-name"
    #define SECRET_PASS   "your-wifi-password"
@@ -89,22 +99,23 @@ pip install -r requirements.txt
 
 6. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
+7. In `Use_Me/`, create `server_secrets.py` containing `broker = "your-broker-address"`.
 
-## **Python Steps**
+8. Place the running sensor in the empty sealed container, open `Use_Me/sourdough_logger_07_final.ipynb`, update the "LOCATION" according to your set-up.
 
-1. Create `server_secrets.py` containing `broker = "your-broker-address"` in the same directory as your python logger script, i.e. in `Python_Data_Logger_Scripts/`.
+9. Run the cell and enter the metadata as prompted and let it record a 20–30 min baseline.
 
-2. With the sensor in the empty sealed container, open `sourdough_logger_07_final.ipynb` and run the cell. Enter the metadata as prompted, record a 20–30 min baseline, then add the sample, close the container and press enter, log for atleast 3 hours, and press **Interrupt** to stop the run. 
+10. Add your sample, close the container and press enter, log for at least 3 hours, and press **Interrupt** to stop the run. 
 
-3. The logger will save CSVs `sourdough_<run_id>.csv` (readings) and `sourdough_runs_metadata.csv` with the run data and metadata into the same directory.
+11. The logger will save CSVs `sourdough_<run_id>.csv` and `sourdough_runs_metadata.csv` with the run data and metadata into `Use_Me/`.
 
-4. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
+12. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
 
-5. Optional: Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time, R/R0 vs humidity and trial R/R0 vs time.
+13. **Optional:** Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time and R/R0 vs humidity. 
 
 ## **Troubleshooting**
 
-If your encounter these specific issues, try these associated troubleshooting:
+If your encounter these specific issues, try these troubleshooting steps:
 
 - Arduino MKR WiFi 1010 is not appearing in the IDE COM port list: 
    - Try unplugging and reconnecting the USB. 
@@ -131,7 +142,7 @@ If your encounter these specific issues, try these associated troubleshooting:
 Background gas resistance varies between days and environments so readings are divided by a baseline (R/R0) acquired right before the fermentation run for more sensible comparison between runs.
 
 **Why does the normalised resistance drop?** 
-The BME688 gas sesnor resistance drops when reducing gases (such as VOCs produced by a fermenting sourdough starter) are present.
+The BME688 gas sensor resistance drops when reducing gases (such as VOCs produced by a fermenting sourdough starter) are present.
 
 **Is it just humidity?** 
 Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
@@ -142,7 +153,7 @@ It is clear from the normalised gas resistance plot that the gas resistance of t
 The humidity plot shows that even though gas resistance drops as the humidity increases in the container, the resistance is always lower in the presence of an active starter, thus indicating the starter is releasing reducing gases (VOCs) relative to the control. 
 
 ## **Limitations**
-- Only a limited total runs were included in the formal comparison, further runs required for statistical testing.
+- Only five formal runs were included in the formal comparison of those perofmed in the unpowered fridge, further runs required for statistical testing.
 - The BME688 raw gas resistance value responds to all reducing gases and does not identify gases.
 - Temperature data collected but its impact was not analysed in the scope of this project.
 
@@ -161,3 +172,5 @@ Jack Harvey
 - README.md and requirements.txt
 - Final trial and formal CSV data files in the unpowered fridge top compartment from 1st-9th December 2026 
 - Example pilot trial CSV data files from 16th-25th November 2026
+
+Harri Evans
