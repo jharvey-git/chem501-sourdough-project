@@ -34,32 +34,32 @@ Note: These are copies of the final versions, the other folders show development
 
 - `requirements.txt`: List of Python packages to pip install. 
 
-## **Set-up Requirements** 
+## **Experimental Set-up Requirements** 
 
 ![Set-up inside an unpowered fridge compartment](Sourdough_Sensing_Set-up.png)
 
-**Physical**
+### **Physical**
 - Nicla Sense ME
 - Arduino MKR WiFi 1010
-- ESLOV cable for connecting Nicla and MKR
+- ESLOV cable connecting Nicla and MKR
 - Micro USB cable for uploading sketches and powering the MKR
 - Power source: Li-Ion Battery Pack or USB Wall Plug
 - Gently sealable container (e.g. unpowered fridge top compartment ~ H18 x W36 x D18 cm)
-- Small secondary (unsealed) container (e.g. 160mL glass dish - H6 x W8.5 x D8.5 cm)
+- Small secondary (unsealed) container (e.g. 160 mL glass dish - H6 x W8.5 x D8.5 cm)
 - Flour (this project used "Tesco Strong White Flour")
 - Water (any chlorine-free bottled water)
 - Active sourdough starter (ours is named Paul)
 - Weighing scales for measuring flour, water and starter weights. 
 
-**Digital**
+### **Digital**
 - MQTT broker
 - Python 3.9 or newer 
 - Arduino IDE
 - Jupyter kernel (e.g. Visual Studio Code for running .ipynb notebooks)
 
-**Installation** 
+## **Step by Step Walkthrough**
 
-Open a terminal and run the following commands. 
+1. Open a terminal and run the following commands. 
 
 *This will download the repo, open it, and pip install the python requirements.*
 
@@ -68,54 +68,53 @@ git clone https://github.com/jharvey-git/chem501-sourdough-project.git
 cd chem501-sourdough-project
 pip install -r requirements.txt
 ```
+Ensure the subsequent notebooks are run inside the same environment that the requirements were installed. 
 
-## **Step by Step Walkthrough**
-
-1. Ensure the following boards have been installed via your Arduino IDE:
+2. Ensure the following boards have been installed via your Arduino IDE:
    - Arduino Mbed OS Nicla Boards
    - Arduino SAMD Boards
 
-2. Install the following libraries in the Arduino IDE:
+3. Install the following libraries in the Arduino IDE:
    - ArduinoMqttClient
    - Arduino_BHY2
    - Arduino_BHY2Host
    - WiFiNINA
 
-3. In `Use_Me/sourdough_10_simple_freeze_reboot/`, create `arduino_secrets.h`:
+4. In `Use_Me/sourdough_10_simple_freeze_reboot/`, create `arduino_secrets.h`:
    ```c
    #define SECRET_SSID   "your-wifi-name"
    #define SECRET_PASS   "your-wifi-password"
    #define SECRET_SERVER "your-broker-address"
    ```
 
-4. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
+5. Upload `sourdough_10_simple_freeze_reboot.ino` to the Arduino MKR 1010.
 
-5. Open the Serial Monitor in the Arduino IDE (baud rate 115200), it should print the following:
+6. Open the Serial Monitor in the Arduino IDE (baud rate 115200), it should print the following:
    - 'WiFi connected' and 'MQTT connected'
    - Followed by lines repeated as follows (example values shown):
     ```
     Gas: 12345 | Temp: 22.22 | Hum: 50.00
     ```
 
-6. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
+7. Use an MQTT client (e.g. MQTT Explorer) to check that the topics are publishing to the broker. 
 
-7. In `Use_Me/`, create `server_secrets.py` containing `broker = "your-broker-address"`.
+8. In `Use_Me/`, create `server_secrets.py` containing `broker = "your-broker-address"`.
 
-8. Place the running sensor in the empty sealed container, open `Use_Me/sourdough_logger_07_final.ipynb`, update the "LOCATION" according to your set-up.
+9. Place the running sensor in the empty sealed container, open `Use_Me/sourdough_logger_07_final.ipynb`, update the "LOCATION" according to your set-up.
 
-9. Run the cell and enter the metadata as prompted and let it record a 20–30 min baseline.
+10. Run the cell and enter the metadata as prompted and let it record a 20–30 min baseline.
 
-10. Add your sample, close the container and press enter, log for at least 3 hours, and press **Interrupt** to stop the run. 
+11. Add your sample, close the container and press enter, log for at least 3 hours, and press **Interrupt** to stop the run. 
 
-11. The logger will save CSVs `sourdough_<run_id>.csv` and `sourdough_runs_metadata.csv` with the run data and metadata into `Use_Me/`.
+12. The logger will save CSVs `sourdough_<run_id>.csv` and `sourdough_runs_metadata.csv` with the run data and metadata into `Use_Me/`.
 
-12. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
+13. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
 
-13. **Optional:** Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time and R/R0 vs humidity. 
+14. **Optional:** Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time and R/R0 vs humidity. See the results and conclusions section below for examples plots from our data. 
 
 ## **Troubleshooting**
 
-If your encounter these specific issues, try these troubleshooting steps:
+If you encounter these specific issues, try these troubleshooting steps:
 
 - Arduino MKR WiFi 1010 is not appearing in the IDE COM port list: 
    - Try unplugging and reconnecting the USB. 
@@ -147,15 +146,26 @@ The BME688 gas sensor resistance drops when reducing gases (such as VOCs produce
 **Is it just humidity?** 
 Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter's normalised gas resistance is below the controls. 
 
-## **Conclusions**
+**Why doesn't the final sketch use the BSEC sensor?** 
+Ealry versions recorded BSEC sensor data but this impacted the raw gas resistance from the BME688 so was ultimately dropped. The formal runs all used the same sketch and collected only gas resistance, temperature and humidity, which enabled like for like comparison between runs. 
+
+**Why does the Arduino sketch restart itself?** 
+In early trials the Nicla would regularly freeze and the repeatedly send stale values. The final sketch restarts the MKR if the gas value doesn't change for 3 minutes, which resolved the stale value errors. These restarts are tracked by publishing them to the MQTT as sourdough/status and recorded in the CSVs as freeze_restart events. 
+
+## **Results and Conclusions**
+![Normalised gas resistance vs time](Data/formal_normalisedgasres_vs_time_scatter.png)
+
 It is clear from the normalised gas resistance plot that the gas resistance of the Nicla’s BME688 gas sensor drops faster in the presence of an active starter. (31-42% drop in 15 min for starter vs with 2-8 % drop for the control)
+
+![Normalised gas resistance vs humidity](Data/formal_normalisedgasres_vs_humidity_box.png)
 
 The humidity plot shows that even though gas resistance drops as the humidity increases in the container, the resistance is always lower in the presence of an active starter, thus indicating the starter is releasing reducing gases (VOCs) relative to the control. 
 
 ## **Limitations**
-- Only five formal runs were included in the formal comparison of those perofmed in the unpowered fridge, further runs required for statistical testing.
+- Only five formal runs were included in the formal comparison of those performed in the unpowered fridge, further runs required for statistical testing.
 - The BME688 raw gas resistance value responds to all reducing gases and does not identify gases.
 - Temperature data collected but its impact was not analysed in the scope of this project.
+- No comparison between the data collected in different sealed environments, i.e. between the unpowered fridge and the 3L container. 
 
 ## **References**
 - Sourdough VOC production: https://doi.org/10.3390/foods9121837
@@ -163,7 +173,7 @@ The humidity plot shows that even though gas resistance drops as the humidity in
 - Nicla Sense ME Cheat Sheet: https://docs.arduino.cc/tutorials/nicla-sense-me/cheat-sheet/ 
 - BME688 Gas Resistance Normalisation: https://doi.org/10.3390/s25237102 
 
-## **Author Contribution** 
+## **Author Contributions** 
 Jack Harvey
 - Arduino MKR Scripts Versions 1-10
 - Python Logger Versions 1-7 
