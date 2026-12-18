@@ -34,7 +34,7 @@ Note: These are copies of the final versions, the other folders show development
 
 - `requirements.txt`: List of Python packages to pip install. 
 
-## **Set-up** 
+## **Set-up Requirements** 
 
 ![Set-up inside an unpowered fridge compartment](Sourdough_Sensing_Set-up.png)
 
@@ -46,8 +46,8 @@ Note: These are copies of the final versions, the other folders show development
 - Power source: Li-Ion Battery Pack or USB Wall Plug
 - Gently sealable container (e.g. unpowered fridge top compartment ~ H18 x W36 x D18 cm)
 - Small secondary (unsealed) container (e.g. 160mL glass dish - H6 x W8.5 x D8.5 cm)
-- Flour (This project used "Tesco Strong White Flour")
-- Water (Any chlorine-free bottled water)
+- Flour (this project used "Tesco Strong White Flour")
+- Water (any chlorine-free bottled water)
 - Active sourdough starter (ours is named Paul)
 - Weighing scales for measuring flour, water and starter weights. 
 
@@ -145,7 +145,7 @@ Background gas resistance varies between days and environments so readings are d
 The BME688 gas sensor resistance drops when reducing gases (such as VOCs produced by a fermenting sourdough starter) are present.
 
 **Is it just humidity?** 
-Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter runs normalised gas resistance is below the control. 
+Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter's normalised gas resistance is below the controls. 
 
 ## **Conclusions**
 It is clear from the normalised gas resistance plot that the gas resistance of the Nicla’s BME688 gas sensor drops faster in the presence of an active starter. (31-42% drop in 15 min for starter vs with 2-8 % drop for the control)
