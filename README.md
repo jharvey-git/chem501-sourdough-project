@@ -174,3 +174,9 @@ Jack Harvey
 - Example pilot trial CSV data files from 16th-25th November 2026
 
 Harri Evans
+- Arduino MKR Scripts 4t & 8t
+- Python sourdough_logger_8t/4t/3t
+- Python sourdough_dataplotter_1.0
+   - Normalised and non-normalised plots
+- All CSV data from 2026/12/10 - 2026-12-14 (3L container)
+   - Earlier trial data (all starting in hsourdough)
