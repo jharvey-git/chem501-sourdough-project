@@ -174,7 +174,7 @@ The humidity plot shows that even though gas resistance drops as the humidity in
 - Nicla Sense ME Cheat Sheet: https://docs.arduino.cc/tutorials/nicla-sense-me/cheat-sheet/ 
 - BME688 Gas Resistance Normalisation: https://doi.org/10.3390/s25237102 
 
-## **Author Contributions** 
+## **Author Contribution Statement** 
 Jack Harvey
 - Arduino MKR Scripts Versions 1-10
 - Python Logger Versions 1-7 
