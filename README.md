@@ -24,12 +24,13 @@ Note: These are copies of the final versions, the other folders show development
 
 - `Arduino_Scripts/`: Contains the entire sketch version history for the Arduino MKR WiFi 1010, with the final version being `sourdough_10_simple_freeze_reboot`. Early iterations are included to show development. `hsourdough_4t` / `hsourdough_8t` are alternative sketches used in early trials by Harri. 
 
-- `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT.
+- `Python_Data_Logger_Scripts/`: Contains the version history of the python logger notebooks, with the final version being `sourdough_logger_07_final.ipynb`. Versions 01 and 02 log sensor data over USB, while versions 03 to 07 (final) log over MQTT. hsourdough_logger_3t/4t/8t are early logger scripts from Harri. 
 
 - `Data/`: 
    - Contains the raw CSVs files (format `sourdough_<run_id>`) for each run with its associated metadata stored in `sourdough_runs_metadata.csv`.
    - It contains the SQLite database `sourdough.db` and the script used to store the CSVs in the database `sourdough_csv_to_sqlite.ipynb`.
    - It also contains `sourdough_data_plotter.ipynb` which is used for generating plots of runs carried out in the unpowered fridge.
+   - `sourdough_dataplotter_1.0.ipynb` plots gas, temp and humidity for a run on one plot. 
    - Lastly it also has subfolder `Pilot_Trial_CSVs/` which contains raw data from early trials, before the logging format was established. 
 
 - `requirements.txt`: List of Python packages to pip install. 
@@ -68,7 +69,7 @@ git clone https://github.com/jharvey-git/chem501-sourdough-project.git
 cd chem501-sourdough-project
 pip install -r requirements.txt
 ```
-Ensure the subsequent notebooks are run inside the same environment that the requirements were installed. 
+Ensure the subsequent notebooks are run inside the same environment that the requirements were installed in. 
 
 2. Ensure the following boards have been installed via your Arduino IDE:
    - Arduino Mbed OS Nicla Boards
@@ -110,7 +111,7 @@ Ensure the subsequent notebooks are run inside the same environment that the req
 
 13. Run `sourdough_csv_to_sqlite.ipynb` in the same directory to generate `sourdough.db` from the CSVs. 
 
-14. **Optional:** Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time and R/R0 vs humidity. See the results and conclusions section below for examples plots from our data. 
+14. **Optional:** Run `sourdough_data_plotter.ipynb` to plot and save (PNGs) R/R0 vs time and R/R0 vs humidity. See the results and conclusions section below for example plots from our data. 
 
 ## **Troubleshooting**
 
@@ -147,7 +148,7 @@ The BME688 gas sensor resistance drops when reducing gases (such as VOCs produce
 Humidity also lowers the BME688 gas sensor resistance but at every recorded humidity the starter's normalised gas resistance is below the controls. 
 
 **Why doesn't the final sketch use the BSEC sensor?** 
-Ealry versions recorded BSEC sensor data but this impacted the raw gas resistance from the BME688 so was ultimately dropped. The formal runs all used the same sketch and collected only gas resistance, temperature and humidity, which enabled like for like comparison between runs. 
+Early versions recorded BSEC sensor data but this impacted the raw gas resistance from the BME688 so was ultimately dropped. The formal runs all used the same sketch and collected only gas resistance, temperature and humidity, which enabled like for like comparison between runs. 
 
 **Why does the Arduino sketch restart itself?** 
 In early trials the Nicla would regularly freeze and the repeatedly send stale values. The final sketch restarts the MKR if the gas value doesn't change for 3 minutes, which resolved the stale value errors. These restarts are tracked by publishing them to the MQTT as sourdough/status and recorded in the CSVs as freeze_restart events. 
